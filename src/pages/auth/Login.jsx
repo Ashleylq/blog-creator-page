@@ -1,10 +1,10 @@
 import { useContext, useRef, useState } from "react"
 import styles from "./auth.module.css"
 import userContext from "../../userContext";
-//import { useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function Login(){
-    //const navigate = useNavigate();
+    const navigate = useNavigate();
     const [ error, setError ] = useState(null);
     const { logIn } = useContext(userContext)
     const usernameRef = useRef(null);
@@ -29,7 +29,7 @@ function Login(){
             else if(res.status == 200){
                 if(result.user.role == "CREATOR"){
                     logIn(result.token, result.user);
-                    //navigate("/");
+                    navigate("/");
                 }
                 else {
                     setError("Your user does not have creator permissions.")

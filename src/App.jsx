@@ -1,6 +1,7 @@
 import userContext from "./userContext.jsx";
 import { useState, useEffect } from "react";
-import Signup from "./pages/auth/Signup.jsx";
+import { Outlet } from "react-router";
+import Navbar from "./pages/navbar/Navbar.jsx";
 
 function App(){
     const [user, setUser] = useState({});
@@ -28,7 +29,8 @@ function App(){
     }, [])
     return(
         <userContext.Provider value={{user, accessToken, logIn, getCredentials}}>
-            <Signup/>
+            <Navbar/>
+            <Outlet/>
         </userContext.Provider>
     )
 }

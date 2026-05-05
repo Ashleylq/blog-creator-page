@@ -1,10 +1,10 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import styles from "./auth.module.css";
 import userContext from "../../userContext";
-//import { useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 function Signup(){
-    //const navigate = useNavigate()
+    const navigate = useNavigate()
     const { logIn, accessToken } = useContext(userContext);
     const [error, setError] = useState(null);
     const [passwords, setPasswords] = useState({
@@ -76,7 +76,7 @@ function Signup(){
             else if(res.status == 200){
                 logIn(result.token, result.user);
                 await changeRole(result.token);
-                //navigate("/");
+                navigate("/");
             }
             else {
                 throw new Error("Internal Server Error")
