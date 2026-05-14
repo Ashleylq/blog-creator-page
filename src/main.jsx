@@ -5,11 +5,16 @@ import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import Signup from './pages/auth/Signup.jsx'
 import Login from './pages/auth/Login.jsx'
+import Posts from './pages/posts/Posts.jsx'
 
 const router = createBrowserRouter([{
   path : "/",
   element : <App/>,
   children : [
+    {
+      index : true,
+      element : <Posts/>
+    },
     {
       path : "signup",
       element : <Signup/>
