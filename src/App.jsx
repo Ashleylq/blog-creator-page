@@ -12,7 +12,7 @@ function App(){
         localStorage.setItem("accessToken", accessToken);
         localStorage.setItem("user", JSON.stringify(user));
     }
-    const getCredentials = async () => {
+    const getCredentials = () => {
         const user = JSON.parse(localStorage.getItem("user"));
         if(!user){
             return;
@@ -21,14 +21,16 @@ function App(){
         setUser(user);
         setAccessToken(accessToken);
     }
+    const logOut = () => {
+        setAccessToken(null);
+        setUser({});
+        localStorage.clear();
+    }
     useEffect(() => {
-        async function runAsync(){
-            await getCredentials();
-        }
-        runAsync()
+        getCredentials();
     }, [])
     return(
-        <userContext.Provider value={{user, accessToken, logIn, getCredentials}}>
+        <userContext.Provider value={{user, accessToken, logIn, getCredentials, logOut}}>
             <Navbar/>
             <Outlet/>
         </userContext.Provider>
