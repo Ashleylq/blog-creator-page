@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import styles from "./Posts.module.css";
 import userContext from "../../userContext.jsx";
+import { NavLink } from "react-router";
 
 function Posts(){
     const { accessToken, user } = useContext(userContext);
@@ -44,7 +45,7 @@ function Posts(){
         <div className={styles.postContainer}>
             {posts.map((post) => (
                 <div className={styles.post}>
-                    <p className={styles.title}>{post.title}</p>
+                    <NavLink to={`/posts/${post.id}`}><p className={styles.title}>{post.title}</p></NavLink>
                     {post.userid == user.id &&
                         <div className={styles.buttons}>
                             <button className={styles.delete} onClick={async () => await deletePost(post.id)}>Delete</button>
