@@ -1,0 +1,45 @@
+.container {
+  width : 80%;
+  font-family : "Faculty Glyphic";
+  margin : auto;
+  input {
+    text-align : center;
+    width : 90%;
+    margin : auto;
+    display : block;
+    font-size : 2em;
+    font-weight : bold;
+    margin-bottom : 20px;
+    background-color : var(--lightpowder)
+  }
+  textarea {
+    text-align : center;
+    font-size : 1rem;
+    width : 100%;
+    display : block;
+    height : 40vh;
+    background-color : var(--lightpowder)
+  }
+  button {
+    display : block;
+    margin : auto;
+    background-color : var(--mint);
+    font-size : 0.9rem;
+    font-weight : 600;
+    color : white;
+    border-style : none;
+    padding : 10px;
+    border-radius : 10px;
+    margin-top : 10px;
+  }
+}
+
+.center {
+  display : flex;
+  justify-content : center;
+  align-items: center;
+  p {
+    text-align: center;
+    font-family : "Faculty Glyphic"
+  }
+}

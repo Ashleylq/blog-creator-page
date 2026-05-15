@@ -58,3 +58,16 @@ a {
         font-family : "Faculty Glyphic"
     }
 }
+
+.create {
+    display : block;
+    font-family : "Faculty Glyphic";
+    margin : auto;
+    padding : 10px;
+    border-radius : 10px;
+    font-size : 0.9rem;
+    font-weight : 600;
+    color : white;
+    border-style : none;
+    background-color : var(--mint);
+}

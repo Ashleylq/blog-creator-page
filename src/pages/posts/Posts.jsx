@@ -42,6 +42,7 @@ function Posts(){
         return <div className={styles.center}><p>Loading...</p></div>
     }
     return (
+        <>
         <div className={styles.postContainer}>
             {posts.map((post) => (
                 <div className={styles.post}>
@@ -55,6 +56,8 @@ function Posts(){
                 </div>
             ))}
         </div>
+        <NavLink to="/posts/create"><button className={styles.create}>Create</button></NavLink>
+        </>
     )
 }
 
