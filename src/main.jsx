@@ -8,6 +8,7 @@ import Login from './pages/auth/Login.jsx'
 import Posts from './pages/posts/Posts.jsx'
 import PostDetails from './pages/postDetails/PostDetails.jsx'
 import CreatePost from './pages/createPost/CreatePost.jsx'
+import EditPost from './pages/editPost/EditPost.jsx'
 
 const router = createBrowserRouter([{
   path : "/",
@@ -29,6 +30,9 @@ const router = createBrowserRouter([{
     }, {
       path : "posts/create",
       element : <CreatePost/>
+    }, {
+      path : "posts/:id/edit",
+      element : <EditPost/>
     }
   ]
 }])

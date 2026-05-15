@@ -64,11 +64,11 @@ function PostDetails(){
             setError("Oops! looks like there has been an error on our side :(")
         }
     }
-    if(!post){
-        return <div className={styles.center}><p>Loading...</p></div>
-    }
     if(error){
         return <div className={styles.center}><p>{error}</p></div>
+    }
+    if(!post){
+        return <div className={styles.center}><p>Loading...</p></div>
     }
     return (
         <>

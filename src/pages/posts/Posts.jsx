@@ -15,8 +15,7 @@ function Posts(){
             }
         })
         if(res.status == 200){
-            const copy = posts.filter((val) => val.id != id)
-            setPosts(copy);
+            setPosts((prev) => prev.filter((val) => val.id != id));
         }
         else {
             setError("Oops! looks like there has been an error on our side :(")
@@ -50,7 +49,7 @@ function Posts(){
                     {post.userid == user.id &&
                         <div className={styles.buttons}>
                             <button className={styles.delete} onClick={async () => await deletePost(post.id)}>Delete</button>
-                            <button className={styles.edit}>Edit</button>
+                            <NavLink to={`/posts/${post.id}/edit`}><button className={styles.edit}>Edit</button></NavLink>
                         </div>
                     }
                 </div>
