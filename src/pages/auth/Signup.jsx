@@ -42,7 +42,7 @@ function Signup(){
             logIn(accessToken, result)
         }
         else {
-            throw new Error("Internal Server Error");
+            setErro("Oops! looks like there has been an error on our side :(")
         }
     }
     const submit = async (e) => {
@@ -79,7 +79,7 @@ function Signup(){
                 navigate("/");
             }
             else {
-                throw new Error("Internal Server Error")
+                setError("Oops! looks like there has been an error on our side :(")
             }
         }
         catch(err){

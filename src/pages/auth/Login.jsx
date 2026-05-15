@@ -11,37 +11,31 @@ function Login(){
     const passwordRef = useRef(null);
     const submit = async function (e){
         e.preventDefault();
-        try {
-            const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}auth/login`, {
-                method : "POST",
-                headers : {
-                    "Content-Type" : "application/json"
-                },
-                body : JSON.stringify({
-                    "username" : usernameRef.current.value,
-                    "password" : passwordRef.current.value
-                })
+        const res = await fetch(`${import.meta.env.VITE_BACKEND_URL}auth/login`, {
+            method : "POST",
+            headers : {
+                "Content-Type" : "application/json"
+            },
+            body : JSON.stringify({
+                "username" : usernameRef.current.value,
+                "password" : passwordRef.current.value
             })
-            const result = await res.json();
-            if(res.status == 401){
-                setError(result.message)
-            }
-            else if(res.status == 200){
-                if(result.user.role == "CREATOR"){
-                    logIn(result.token, result.user);
-                    navigate("/");
-                }
-                else {
-                    setError("Your user does not have creator permissions.")
-                }
+        })
+        const result = await res.json();
+        if(res.status == 401){
+            setError(result.message)
+        }
+        else if(res.status == 200){
+            if(result.user.role == "CREATOR"){
+                logIn(result.token, result.user);
+                navigate("/");
             }
             else {
-                throw new Error("Internal Server Error");
+                setError("Your user does not have creator permissions.")
             }
         }
-        catch(err){
-            alert(err)
-            throw(err);
+        else {
+            setError("Oops! looks like there has been an error on our side :(")
         }
     }
     return (
